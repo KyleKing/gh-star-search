@@ -71,7 +71,5 @@ homebrew_casks:
     # The binaries are unsigned; clear the quarantine bit so macOS will run them.
     hooks:
       post:
-        install: |
-          Dir.glob(File.join(staged_path, "gh-star-search*")).each do |f|
-            system_command "/usr/bin/xattr", args: ["-c", f], must_succeed: false
-          end
+        install_steps: |
+          run "/usr/bin/xattr", args: ["-cr", "{{ .StagedPath }}"], must_succeed: false
