@@ -72,4 +72,6 @@ homebrew_casks:
     hooks:
       post:
         install_steps: |
-          run "/usr/bin/xattr", args: ["-cr", "{{ .StagedPath }}"], must_succeed: false
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}"], must_succeed: false
+          end
