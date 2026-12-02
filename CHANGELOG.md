@@ -1,3 +1,9 @@
+## v1.0.12 (2026-12-02)
+
+### Fix
+
+- **deps**: raise locked packages past open Dependabot advisories and bump doneram to v3.2.2
+
 ## v1.0.11 (2026-12-02)
 
 ### Fix
